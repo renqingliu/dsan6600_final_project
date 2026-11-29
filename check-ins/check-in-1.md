@@ -31,11 +31,6 @@ that kind of domain knowledge is exactly what a model has to learn from labelled
 | Stretch | macro-F1 at or above 0.85 with a fine-tuned pretrained Transformer |
 | Understanding | explain *which* sentences each model gets wrong, not just its score |
 
-**Scope.** This is a solo project, so it is deliberately narrow: one dataset, one task,
-and three model families compared on one fixed test set. Explicitly out of scope:
-document-level sentiment, aspect-based sentiment (which company is the sentiment
-about), and predicting actual stock returns.
-
 ## 2. Dataset
 
 | | |

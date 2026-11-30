@@ -12,7 +12,7 @@ fine-tuned pretrained Transformer on one fixed test set.
 | Stage | Write-up | Main notebook |
 |---|---|---|
 | Check-in 1: problem, data, EDA, evaluation plan | [check-in-1.md](check-ins/check-in-1.md) | [01_eda.ipynb](notebooks/01_eda.ipynb) |
-| Check-in 2: neural baseline | _upcoming_ | |
+| Check-in 2: neural baseline (TF-IDF, BiLSTM) | [check-in-2.md](check-ins/check-in-2.md) | [02_baselines.ipynb](notebooks/02_baselines.ipynb) |
 | Check-in 3: advanced extension | _upcoming_ | |
 
 ## Quick start
@@ -21,7 +21,8 @@ fine-tuned pretrained Transformer on one fixed test set.
 pip install -r requirements.txt
 python scripts/download_data.py      # downloads the dataset into data/raw/
 python -m src.data                   # rebuilds data/splits.csv (already committed)
-jupyter notebook notebooks/01_eda.ipynb
+jupyter notebook notebooks/01_eda.ipynb        # Check-in 1
+jupyter notebook notebooks/02_baselines.ipynb  # Check-in 2 (about 10 min on CPU)
 ```
 
 ## Repository layout
@@ -31,8 +32,9 @@ check-ins/      one write-up per check-in
 data/           data notes and the fixed split (data/raw/ is downloaded, not committed)
 figures/        figures used in the write-ups
 notebooks/      rendered notebooks, one per stage
+results/        saved test metrics and predictions, for comparing stages
 scripts/        data download
-src/            shared code: loading/splitting, tokenizer, plotting style
+src/            shared code: data loading/splitting, tokenizer, BiLSTM, evaluation, plotting
 ```
 
 ## Data

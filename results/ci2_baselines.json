@@ -1,0 +1,92 @@
+{
+  "split": "data/splits.csv, seed 6600",
+  "tfidf_config": {
+    "ngrams": "(1, 1)",
+    "class_weight": "balanced",
+    "C": 3,
+    "val_macro_f1": 0.752
+  },
+  "bilstm_config": {
+    "loss": "cross-entropy, class-weighted (n / (3 * n_class))",
+    "optimizer": "AdamW, lr 1e-3, weight decay 1e-4",
+    "batch size": 32,
+    "max epochs": 40,
+    "early stopping": "on validation macro-F1, patience 6, best weights restored",
+    "gradient clipping": "global norm 1.0",
+    "dropout": "0.4 on embeddings and on the sentence vector",
+    "embedding / hidden": "100 / 64 per direction"
+  },
+  "bilstm_seeds": [
+    6600,
+    1,
+    2
+  ],
+  "bilstm_parameters": 503579,
+  "test": {
+    "majority": {
+      "accuracy": 0.595,
+      "macro_f1": 0.2487,
+      "f1_negative": 0.0,
+      "f1_neutral": 0.7461,
+      "f1_positive": 0.0
+    },
+    "tfidf": {
+      "accuracy": 0.7713,
+      "macro_f1": 0.7207,
+      "f1_negative": 0.6378,
+      "f1_neutral": 0.8391,
+      "f1_positive": 0.6851
+    },
+    "bilstm_mean": {
+      "accuracy": 0.7497,
+      "macro_f1": 0.7003,
+      "f1_negative": 0.6468,
+      "f1_neutral": 0.8194,
+      "f1_positive": 0.6347
+    },
+    "bilstm_std": {
+      "accuracy": 0.0032,
+      "macro_f1": 0.0012,
+      "f1_negative": 0.0292,
+      "f1_neutral": 0.0059,
+      "f1_positive": 0.0322
+    },
+    "bilstm_per_seed": {
+      "6600": {
+        "accuracy": 0.7534,
+        "macro_f1": 0.701,
+        "f1_negative": 0.6215,
+        "f1_neutral": 0.8247,
+        "f1_positive": 0.6567
+      },
+      "1": {
+        "accuracy": 0.7479,
+        "macro_f1": 0.699,
+        "f1_negative": 0.6788,
+        "f1_neutral": 0.8205,
+        "f1_positive": 0.5978
+      },
+      "2": {
+        "accuracy": 0.7479,
+        "macro_f1": 0.701,
+        "f1_negative": 0.64,
+        "f1_neutral": 0.8131,
+        "f1_positive": 0.6497
+      }
+    }
+  },
+  "test_by_tier": {
+    "TF-IDF": {
+      "100%": 0.8765,
+      "75-99%": 0.6625,
+      "66-74%": 0.486,
+      "50-65%": 0.5294
+    },
+    "BiLSTM (mean of 3 seeds)": {
+      "100%": 0.8654,
+      "75-99%": 0.6425,
+      "66-74%": 0.4537,
+      "50-65%": 0.4803
+    }
+  }
+}

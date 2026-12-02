@@ -14,6 +14,7 @@ import torch.nn as nn
 from sklearn.metrics import f1_score
 from torch.utils.data import DataLoader, TensorDataset
 from transformers import (AutoModelForSequenceClassification, AutoTokenizer,
+                          BertForSequenceClassification, BertTokenizerFast,
                           get_linear_schedule_with_warmup)
 
 from src.bilstm import set_seed
@@ -31,6 +32,22 @@ def encode(tokenizer, sentences, labels):
                     padding="max_length", return_tensors="pt")
     return TensorDataset(enc["input_ids"], enc["attention_mask"],
                          torch.tensor(list(labels), dtype=torch.long))
+
+
+def load_pretrained(model_name):
+    """Tokenizer + classification model. Older checkpoints (such as FinBERT, 2020)
+    ship only a vocab.txt and a config without `model_type`, which the Auto
+    classes in recent transformers cannot resolve; those are BERT models, so
+    fall back to the BERT classes explicitly."""
+    try:
+        tokenizer = AutoTokenizer.from_pretrained(model_name)
+    except (ValueError, OSError):
+        tokenizer = BertTokenizerFast.from_pretrained(model_name, do_lower_case=True)
+    try:
+        model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=3)
+    except (ValueError, OSError):
+        model = BertForSequenceClassification.from_pretrained(model_name, num_labels=3)
+    return tokenizer, model
 
 
 @torch.no_grad()
@@ -55,8 +72,7 @@ def train(model_name, train_df, val_df, seed=6600, freeze_encoder=False, epochs=
     """
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     set_seed(seed)
-    tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=3)
+    tokenizer, model = load_pretrained(model_name)
     if freeze_encoder:
         for p in model.base_model.parameters():
             p.requires_grad = False

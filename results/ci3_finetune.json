@@ -1,0 +1,303 @@
+{
+  "models": {
+    "distilbert": "distilbert-base-uncased",
+    "finbert": "yiyanghkust/finbert-pretrain"
+  },
+  "experiments": {
+    "A: DistilBERT, full fine-tune": {
+      "model": "distilbert",
+      "freeze_encoder": false,
+      "lr": 2e-05,
+      "epochs": 5,
+      "patience": 2
+    },
+    "B: DistilBERT, frozen encoder": {
+      "model": "distilbert",
+      "freeze_encoder": true,
+      "lr": 0.001,
+      "epochs": 20,
+      "patience": 4
+    },
+    "C: FinBERT, full fine-tune": {
+      "model": "finbert",
+      "freeze_encoder": false,
+      "lr": 2e-05,
+      "epochs": 5,
+      "patience": 2
+    }
+  },
+  "seeds": [
+    6600,
+    1,
+    2
+  ],
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.23.0",
+    "device": "Tesla T4"
+  },
+  "runs": [
+    {
+      "experiment": "A: DistilBERT, full fine-tune",
+      "seed": 6600,
+      "epochs run": 5,
+      "best epoch": 4,
+      "trainable params": 66955779,
+      "total params": 66955779,
+      "val macro-F1": 0.8271,
+      "minutes": 1.9
+    },
+    {
+      "experiment": "A: DistilBERT, full fine-tune",
+      "seed": 1,
+      "epochs run": 5,
+      "best epoch": 4,
+      "trainable params": 66955779,
+      "total params": 66955779,
+      "val macro-F1": 0.8373,
+      "minutes": 1.8
+    },
+    {
+      "experiment": "A: DistilBERT, full fine-tune",
+      "seed": 2,
+      "epochs run": 5,
+      "best epoch": 5,
+      "trainable params": 66955779,
+      "total params": 66955779,
+      "val macro-F1": 0.8266,
+      "minutes": 1.8
+    },
+    {
+      "experiment": "B: DistilBERT, frozen encoder",
+      "seed": 6600,
+      "epochs run": 14,
+      "best epoch": 10,
+      "trainable params": 592899,
+      "total params": 66955779,
+      "val macro-F1": 0.7268,
+      "minutes": 2.0
+    },
+    {
+      "experiment": "B: DistilBERT, frozen encoder",
+      "seed": 1,
+      "epochs run": 9,
+      "best epoch": 5,
+      "trainable params": 592899,
+      "total params": 66955779,
+      "val macro-F1": 0.7141,
+      "minutes": 1.3
+    },
+    {
+      "experiment": "B: DistilBERT, frozen encoder",
+      "seed": 2,
+      "epochs run": 16,
+      "best epoch": 12,
+      "trainable params": 592899,
+      "total params": 66955779,
+      "val macro-F1": 0.7462,
+      "minutes": 2.3
+    },
+    {
+      "experiment": "C: FinBERT, full fine-tune",
+      "seed": 6600,
+      "epochs run": 5,
+      "best epoch": 5,
+      "trainable params": 109754115,
+      "total params": 109754115,
+      "val macro-F1": 0.8518,
+      "minutes": 3.7
+    },
+    {
+      "experiment": "C: FinBERT, full fine-tune",
+      "seed": 1,
+      "epochs run": 5,
+      "best epoch": 4,
+      "trainable params": 109754115,
+      "total params": 109754115,
+      "val macro-F1": 0.8435,
+      "minutes": 3.6
+    },
+    {
+      "experiment": "C: FinBERT, full fine-tune",
+      "seed": 2,
+      "epochs run": 5,
+      "best epoch": 5,
+      "trainable params": 109754115,
+      "total params": 109754115,
+      "val macro-F1": 0.8447,
+      "minutes": 3.6
+    }
+  ],
+  "validation": {
+    "A: DistilBERT, full fine-tune": {
+      "val_macro_f1_mean": 0.8303,
+      "val_macro_f1_std": 0.006,
+      "trainable_params": 66955779,
+      "total_params": 66955779,
+      "trainable share": "100.00%"
+    },
+    "B: DistilBERT, frozen encoder": {
+      "val_macro_f1_mean": 0.729,
+      "val_macro_f1_std": 0.0162,
+      "trainable_params": 592899,
+      "total_params": 66955779,
+      "trainable share": "0.89%"
+    },
+    "C: FinBERT, full fine-tune": {
+      "val_macro_f1_mean": 0.8467,
+      "val_macro_f1_std": 0.0045,
+      "trainable_params": 109754115,
+      "total_params": 109754115,
+      "trainable share": "100.00%"
+    }
+  },
+  "selected_on_validation": "C: FinBERT, full fine-tune",
+  "failed": {},
+  "test": {
+    "Majority (always neutral)": {
+      "accuracy": 0.595,
+      "macro_f1": 0.2487,
+      "macro_f1 std": null,
+      "f1_negative": 0.0,
+      "f1_neutral": 0.7461,
+      "f1_positive": 0.0
+    },
+    "TF-IDF + logistic regression (CI2)": {
+      "accuracy": 0.7713,
+      "macro_f1": 0.7207,
+      "macro_f1 std": null,
+      "f1_negative": 0.6378,
+      "f1_neutral": 0.8391,
+      "f1_positive": 0.6851
+    },
+    "BiLSTM from scratch (CI2, mean of 3)": {
+      "accuracy": 0.7497,
+      "macro_f1": 0.7003,
+      "macro_f1 std": 0.0012,
+      "f1_negative": 0.6468,
+      "f1_neutral": 0.8194,
+      "f1_positive": 0.6347
+    },
+    "A: DistilBERT, full fine-tune (mean of 3)": {
+      "accuracy": 0.8499,
+      "macro_f1": 0.8364,
+      "macro_f1 std": 0.0048,
+      "f1_negative": 0.8359,
+      "f1_neutral": 0.8814,
+      "f1_positive": 0.7919
+    },
+    "B: DistilBERT, frozen encoder (mean of 3)": {
+      "accuracy": 0.7599,
+      "macro_f1": 0.7186,
+      "macro_f1 std": 0.0237,
+      "f1_negative": 0.6877,
+      "f1_neutral": 0.8353,
+      "f1_positive": 0.6327
+    },
+    "C: FinBERT, full fine-tune (mean of 3)": {
+      "accuracy": 0.8476,
+      "macro_f1": 0.8334,
+      "macro_f1 std": 0.0046,
+      "f1_negative": 0.8278,
+      "f1_neutral": 0.8779,
+      "f1_positive": 0.7943
+    }
+  },
+  "test_per_seed": {
+    "A: DistilBERT, full fine-tune | 6600": {
+      "accuracy": 0.8512,
+      "macro_f1": 0.8371,
+      "f1_negative": 0.8325,
+      "f1_neutral": 0.8826,
+      "f1_positive": 0.7961
+    },
+    "A: DistilBERT, full fine-tune | 1": {
+      "accuracy": 0.854,
+      "macro_f1": 0.8408,
+      "f1_negative": 0.841,
+      "f1_neutral": 0.8844,
+      "f1_positive": 0.7971
+    },
+    "A: DistilBERT, full fine-tune | 2": {
+      "accuracy": 0.8444,
+      "macro_f1": 0.8313,
+      "f1_negative": 0.8342,
+      "f1_neutral": 0.8772,
+      "f1_positive": 0.7826
+    },
+    "B: DistilBERT, frozen encoder | 6600": {
+      "accuracy": 0.7631,
+      "macro_f1": 0.7321,
+      "f1_negative": 0.7085,
+      "f1_neutral": 0.8323,
+      "f1_positive": 0.6553
+    },
+    "B: DistilBERT, frozen encoder | 1": {
+      "accuracy": 0.7479,
+      "macro_f1": 0.6912,
+      "f1_negative": 0.6752,
+      "f1_neutral": 0.8365,
+      "f1_positive": 0.5619
+    },
+    "B: DistilBERT, frozen encoder | 2": {
+      "accuracy": 0.7686,
+      "macro_f1": 0.7325,
+      "f1_negative": 0.6794,
+      "f1_neutral": 0.8372,
+      "f1_positive": 0.6808
+    },
+    "C: FinBERT, full fine-tune | 6600": {
+      "accuracy": 0.8457,
+      "macro_f1": 0.8313,
+      "f1_negative": 0.8333,
+      "f1_neutral": 0.8792,
+      "f1_positive": 0.7813
+    },
+    "C: FinBERT, full fine-tune | 1": {
+      "accuracy": 0.8526,
+      "macro_f1": 0.8386,
+      "f1_negative": 0.8254,
+      "f1_neutral": 0.8799,
+      "f1_positive": 0.8104
+    },
+    "C: FinBERT, full fine-tune | 2": {
+      "accuracy": 0.8444,
+      "macro_f1": 0.8302,
+      "f1_negative": 0.8247,
+      "f1_neutral": 0.8747,
+      "f1_positive": 0.7913
+    }
+  },
+  "test_by_tier": {
+    "TF-IDF": {
+      "100%": 0.8765,
+      "75-99%": 0.6625,
+      "66-74%": 0.486,
+      "50-65%": 0.5294
+    },
+    "BiLSTM": {
+      "100%": 0.8565,
+      "75-99%": 0.6371,
+      "66-74%": 0.477,
+      "50-65%": 0.4845
+    },
+    "A: DistilBERT, full fine-tune": {
+      "100%": 0.9517,
+      "75-99%": 0.8421,
+      "66-74%": 0.6644,
+      "50-65%": 0.6473
+    },
+    "B: DistilBERT, frozen encoder": {
+      "100%": 0.796,
+      "75-99%": 0.7249,
+      "66-74%": 0.5847,
+      "50-65%": 0.604
+    },
+    "C: FinBERT, full fine-tune": {
+      "100%": 0.9511,
+      "75-99%": 0.838,
+      "66-74%": 0.6551,
+      "50-65%": 0.6313
+    }
+  }
+}

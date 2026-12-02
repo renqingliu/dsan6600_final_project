@@ -13,7 +13,7 @@ fine-tuned pretrained Transformer on one fixed test set.
 |---|---|---|
 | Check-in 1: problem, data, EDA, evaluation plan | [check-in-1.md](check-ins/check-in-1.md) | [01_eda.ipynb](notebooks/01_eda.ipynb) |
 | Check-in 2: neural baseline (TF-IDF, BiLSTM) | [check-in-2.md](check-ins/check-in-2.md) | [02_baselines.ipynb](notebooks/02_baselines.ipynb) |
-| Check-in 3: advanced extension | _upcoming_ | |
+| Check-in 3: fine-tuned Transformers + ablation | [check-in-3.md](check-ins/check-in-3.md) | [03_finetune.ipynb](notebooks/03_finetune.ipynb) (Colab GPU) |
 
 ## Quick start
 
@@ -23,6 +23,7 @@ python scripts/download_data.py      # downloads the dataset into data/raw/
 python -m src.data                   # rebuilds data/splits.csv (already committed)
 jupyter notebook notebooks/01_eda.ipynb        # Check-in 1
 jupyter notebook notebooks/02_baselines.ipynb  # Check-in 2 (about 10 min on CPU)
+# Check-in 3 needs a GPU: open notebooks/03_finetune.ipynb in Google Colab (about 20 min on a T4)
 ```
 
 ## Repository layout

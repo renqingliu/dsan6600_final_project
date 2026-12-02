@@ -15,6 +15,10 @@ fine-tuned pretrained Transformer on one fixed test set.
 | Check-in 2: neural baseline (TF-IDF, BiLSTM) | [check-in-2.md](check-ins/check-in-2.md) | [02_baselines.ipynb](notebooks/02_baselines.ipynb) |
 | Check-in 3: fine-tuned Transformers + ablation | [check-in-3.md](check-ins/check-in-3.md) | [03_finetune.ipynb](notebooks/03_finetune.ipynb) (Colab GPU) |
 
+## Live demo
+
+Open [`notebooks/04_demo.ipynb`](notebooks/04_demo.ipynb) in Google Colab with a T4 GPU and run all cells (about 3 minutes). It trains the best configuration (DistilBERT, full fine-tune) and then classifies any sentence you type.
+
 ## Quick start
 
 ```bash

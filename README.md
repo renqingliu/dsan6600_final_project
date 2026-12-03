@@ -97,3 +97,10 @@ src/
 P. Malo, A. Sinha, P. Korhonen, J. Wallenius, P. Takala. "Good debt or bad debt:
 Detecting semantic orientations in economic texts." *Journal of the Association for
 Information Science and Technology*, 65(4), 2014. Licensed CC BY-NC-SA 3.0.
+
+## AI Disclosure
+I used claude code during the project maily in these ways:
+1. Provide me the data source after I made a dicision on the topic.
+2. part or scripts during the training process. I will tell claude what the code is for and what method it should use. It helps make the code stronger and readable.
+3. Refine my paper work with more authentic English, including readme.md, report.md and checkin.md.
+4. Help me design slides and presentation structures.

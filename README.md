@@ -42,6 +42,8 @@ probability of each class. Open it in Google Colab, choose a T4 GPU runtime, and
 cells; it takes about 3 minutes. Direct link:
 [open in Colab](https://colab.research.google.com/github/renqingliu/dsan6600_final_project/blob/main/notebooks/04_demo.ipynb).
 
+A short recording of the demo is in [`demo/demo.mov`](demo/demo.mov) (36 seconds).
+
 ## How to run
 
 **Environment.** Python 3.10+. `pip install -r requirements.txt` installs everything

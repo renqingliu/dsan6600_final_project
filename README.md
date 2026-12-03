@@ -100,7 +100,7 @@ Information Science and Technology*, 65(4), 2014. Licensed CC BY-NC-SA 3.0.
 
 ## AI Disclosure
 I used claude code during the project maily in these ways:
-1. Provide me the data source after I made a dicision on the topic.
-2. part or scripts during the training process. I will tell claude what the code is for and what method it should use. It helps make the code stronger and readable.
-3. Refine my paper work with more authentic English, including readme.md, report.md and checkin.md.
-4. Help me design slides and presentation structures.
+1. Provided data sources after I decided on the topic.
+2. Wrote parts of the scripts during the training process. I told Claude what the code was for and which 3. method to use, which made the code more robust and readable.
+3. Refined the wording of my written work, including README.md, report.md, and checkin.md, so the English reads more naturally.
+4. Helped design the slides and structure the presentation.
